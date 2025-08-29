@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identificação do Usuário</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        .etapa {
+            margin: 20px 0;
+        }
+        
+        input {
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            width: 200px;
+            text-align: center;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #ee5a52;
+        }
+        
+        #mensagem {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            font-size: 18px;
+            display: none;
+        }
+        
+        .destaque {
+            color: #ffeaa7;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .erro {
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌟 Vamos nos Conhecer Melhor! 🌟</h1>
+        
+        <div id="etapa1" class="etapa">
+            <p>Qual é o seu nome?</p>
+            <input type="text" id="nome" placeholder="Digite seu nome...">
+            <br>
+            <button onclick="proximaEtapa()">Próximo 👉</button>
+        </div>
+        
+        <div id="etapa2" class="etapa" style="display: none;">
+            <p>Prazer, <span id="nomePreview"></span>! Quantos anos você tem?</p>
+            <input type="number" id="idade" placeholder="Digite sua idade..." min="0" max="150">
+            <br>
+            <button onclick="voltarEtapa()">⬅ Voltar</button>
+            <button onclick="exibirResultado()">Concluir 🎉</button>
+        </div>
+        
+        <div id="mensagem"></div>
+        <div id="erro" class="erro"></div>
+    </div>
+
+    <script>
+        let nomeUsuario = "";
+        
+        function proximaEtapa() {
+            nomeUsuario = document.getElementById('nome').value.trim();
+            
+            if (nomeUsuario === "") {
+                document.getElementById('erro').textContent = "Por favor, digite seu nome!";
+                return;
+            }
+            
+            document.getElementById('erro').textContent = "";
+            document.getElementById('nomePreview').textContent = nomeUsuario;
+            document.getElementById('etapa1').style.display = 'none';
+            document.getElementById('etapa2').style.display = 'block';
+            document.getElementById('idade').focus();
+        }
+        
+        function voltarEtapa() {
+            document.getElementById('etapa2').style.display = 'none';
+            document.getElementById('etapa1').style.display = 'block';
+            document.getElementById('erro').textContent = "";
+        }
+        
+        function exibirResultado() {
+            let idade = document.getElementById('idade').value.trim();
+            
+            if (idade === "" || isNaN(idade) || idade < 0 || idade > 150) {
+                document.getElementById('erro').textContent = "Por favor, digite uma idade válida!";
+                return;
+            }
+            
+            document.getElementById('erro').textContent = "";
+            
+            let mensagem = `
+                Olá, <span class="destaque">${nomeUsuario}</span>! 👋<br>
+                Sua idade é <span class="destaque">${idade} anos</span>! 🎂<br><br>
+                <small>É um prazer conhecê-lo! 😊</small>
+            `;
+            
+            document.getElementById('mensagem').innerHTML = mensagem;
+            document.getElementById('mensagem').style.display = 'block';
+            document.getElementById('etapa2').style.display = 'none';
+        }
+        
+        // Enter para avançar
+        document.getElementById('nome').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                proximaEtapa();
+            }
+        });
+        
+        document.getElementById('idade').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                exibirResultado();
+            }
+        });
+        
+        // Foco no input quando a página carrega
+        window.onload = function() {
+            document.getElementById('nome').focus();
+        }
+    </script>
+</body>
+</html>

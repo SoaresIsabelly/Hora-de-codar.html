@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saudação</title>
+</head>
+
+<body>
+    <h1>Informe seu nome</h1>
+
+    <label for="nome">Digite seu nome:</label>
+    <input type="text" id="nome">
+    <button onclick="cumprimentar()">Enviar</button>
+
+    <p id="mensagem"></p>
+
+    <script>
+        function cumprimentar() {
+            // Obtém o nome digitado pelo usuário
+            let nome = document.getElementById('nome').value;
+
+            // Exibe a mensagem de saudação
+            document.getElementById('mensagem').innerHTML = "Olá,como vai? Que alegria te ver por aqui! Eu sou um programa de teste, mas meu coração digital bate por você! 💖 " + nome;
+        }
+    </script>
+</body>
+
+</html>
